@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>野序创意传媒 - 美食平面设计专家</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "思源黑体", Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            padding-bottom: 80px;
+            color: #333;
+        }
+
+        /* ========== 全局顶部栏 ========== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 44px;
+            background: #FF7F24;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+            color: #fff;
+            z-index: 99;
+        }
+        .header .logo {
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .header .tel {
+            font-size: 14px;
+        }
+        /* 内页居中顶部样式 */
+        .header-center {
+            justify-content: center !important;
+        }
+        .header-center .logo, 
+        .header-center .title {
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .header-center .tel {
+            display: none;
+        }
+
+        /* ========== 轮播区 ========== */
+        .banner {
+            margin-top: 44px;
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+        }
+        .banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ========== 卖点卡片 ========== */
+        .cards {
+            display: flex;
+            padding: 15px;
+            gap: 10px;
+        }
+        .card {
+            flex: 1;
+            background: #fff;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .card i {
+            font-size: 20px;
+            color: #FF7F24;
+            margin-bottom: 5px;
+        }
+        .card p {
+            font-size: 12px;
+        }
+
+        /* ========== 公用案例网格 ========== */
+        .case-box {
+            padding: 0 15px;
+            margin-top: 5px;
+        }
+        .case-title {
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .case-title::before {
+            content: "";
+            width: 3px;
+            height: 15px;
+            background: #FF7F24;
+            margin-right: 5px;
+        }
+        .case-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .case-list img {
+            width: 100%;
+            height: 120px;
+            border-radius: 6px;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        /* ========== 流程区 ========== */
+        .process-box {
+            padding: 20px 15px;
+            margin-top: 44px;  /* 为固定顶部栏留出空间 */
+        }
+        .process-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+        .process-item .num {
+            width: 28px;
+            height: 28px;
+            background: #FF7F24;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            margin-right: 15px;
+            margin-top: 5px;
+            flex-shrink: 0;
+        }
+        .process-item .content {
+            flex: 1;
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .process-item .content h3 {
+            font-size: 15px;
+            color: #FF7F24;
+            margin-bottom: 5px;
+        }
+        .process-item .content p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        /* ========== 服务保障 / 专属保障 ========== */
+        .safe-box {
+            padding: 0 15px 20px 15px;
+            margin-top: 10px;
+        }
+        .safe-title {
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .safe-title::before {
+            content: "";
+            width: 3px;
+            height: 15px;
+            background: #FF7F24;
+            margin-right: 5px;
+        }
+        .safe-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .safe-list .item {
+            background: #fff;
+            padding: 10px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .safe-list .item i {
+            font-size: 20px;
+            color: #FF7F24;
+            margin-bottom: 5px;
+        }
+        .safe-list .item p {
+            font-size: 12px;
+        }
+
+        /* ========== 案例库分类栏 ========== */
+        .cate {
+            display: flex;
+            overflow-x: auto;
+            padding: 10px 15px;
+            background: #fff;
+            gap: 15px;
+            border-bottom: 1px solid #eee;
+            margin-top: 44px;  /* 为固定顶部栏留出空间 */
+        }
+        .cate a {
+            white-space: nowrap;
+            font-size: 14px;
+            color: #666;
+            text-decoration: none;
+            padding-bottom: 5px;
+            cursor: pointer;
+        }
+        .cate a.active {
+            color: #FF7F24;
+            border-bottom: 2px solid #FF7F24;
+        }
+        .cate::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* 案例库网格容器独立样式 */
+        .gallery-container {
+            padding: 15px;
+        }
+
+        /* ========== 咨询卡片 ========== */
+        .contact-box {
+            padding: 20px 15px;
+            margin-top: 44px;  /* 为固定顶部栏留出空间 */
+        }
+        .contact-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .contact-card .qrcode {
+            width: 120px;
+            height: 120px;
+            border: 1px solid #eee;
+            padding: 5px;
+            margin: 0 auto 15px;
+        }
+        .contact-card .qrcode img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .contact-card .info {
+            line-height: 2;
+            font-size: 14px;
+        }
+        .contact-card .info b {
+            color: #FF7F24;
+            font-size: 16px;
+        }
+        .contact-card .tag {
+            display: inline-block;
+            background: #FF7F24;
+            color: #fff;
+            font-size: 12px;
+            padding: 3px 8px;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+
+        /* ========== 报价表 ========== */
+        .price-box {
+            padding: 0 15px 20px 15px;
+            margin-top: 15px;
+        }
+        .price-title {
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .price-title::before {
+            content: "";
+            width: 3px;
+            height: 15px;
+            background: #FF7F24;
+            margin-right: 5px;
+        }
+        .price-table {
+            width: 100%;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-collapse: collapse;
+        }
+        .price-table tr {
+            border-bottom: 1px solid #eee;
+        }
+        .price-table tr:last-child {
+            border: 0;
+        }
+        .price-table th,
+        .price-table td {
+            padding: 10px;
+            text-align: center;
+            font-size: 12px;
+        }
+        .price-table th {
+            background: #f8f8f8;
+            color: #FF7F24;
+            font-weight: normal;
+        }
+        .price-table td {
+            color: #666;
+        }
+        .price-table .discount {
+            color: #FF7F24;
+            font-weight: bold;
+        }
+
+        /* ========== 底部导航 ========== */
+        .footer-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: #fff;
+            border-top: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            z-index: 99;
+        }
+        .footer-nav a {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #666;
+            font-size: 10px;
+            cursor: pointer;
+        }
+        .footer-nav a.active {
+            color: #FF7F24;
+        }
+        .footer-nav a i {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        /* ========== 图片放大遮罩 ========== */
+        .mask {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+        }
+        .mask img {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 6px;
+        }
+        .mask .close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: #fff;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        /* ========== 悬浮咨询 ========== */
+        .float-btn {
+            position: fixed;
+            right: 15px;
+            bottom: 90px;
+            width: 50px;
+            height: 50px;
+            background: #FF7F24;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 22px;
+            box-shadow: 0 3px 8px rgba(255,127,36,0.3);
+            z-index: 98;
+            cursor: pointer;
+        }
+        .float-pop {
+            display: none;
+            position: fixed;
+            right: 70px;
+            bottom: 90px;
+            background: #fff;
+            padding: 10px;
+            border-radius: 6px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 97;
+        }
+        .float-pop p {
+            font-size: 12px;
+            line-height: 1.5;
+            color: #333;
+        }
+        .float-pop p b {
+            color: #FF7F24;
+        }
+
+        /* ========== 页面容器 & 切换 ========== */
+        .page {
+            display: none;
+        }
+        .page.active-page {
+            display: block;
+        }
+
+        /* 适配小屏 */
+        @media (max-width:320px) {
+            .case-list img {
+                height: 100px;
+            }
+            .card p {
+                font-size: 10px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- 固定顶部栏 -->
+<div class="header" id="globalHeader">
+    <div class="logo" id="headerLogo">野序创意传媒</div>
+    <div class="tel" id="headerTel">13877899084</div>
+</div>
+
+<!-- 首页 (page1) -->
+<div id="page-home" class="page active-page">
+    <div class="banner">
+        <img src="img1.png" alt="美食设计合辑">
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <i class="fas fa-yen-sign"></i>
+            <p>行业1/3定价<br>无隐形消费</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-clock"></i>
+            <p>24小时响应<br>1-3天交付</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-paint-brush"></i>
+            <p>免费修改<br>满意为止</p>
+        </div>
+    </div>
+
+    <div class="case-box">
+        <div class="case-title">精品美食设计案例</div>
+        <div class="case-list">
+            <img src="img1.png" alt="美食海报" onclick="showImg('img1.png')">
+            <img src="img2.png" alt="菜单设计" onclick="showImg('img2.png')">
+            <img src="img3.png" alt="外卖物料" onclick="showImg('img3.png')">
+            <img src="img4.png" alt="品牌LOGO" onclick="showImg('img4.png')">
+        </div>
+    </div>
+</div>
+
+<!-- 案例库页面 (page2) -->
+<div id="page-case" class="page">
+    <div class="cate" id="caseCate">
+        <a data-cate="all" class="active">全部案例</a>
+        <a data-cate="poster">美食海报</a>
+        <a data-cate="menu">菜单设计</a>
+        <a data-cate="delivery">外卖视觉</a>
+        <a data-cate="logo">品牌LOGO</a>
+        <a data-cate="material">宣传物料</a>
+    </div>
+    <div class="gallery-container">
+        <div class="case-list" id="caseGallery"></div>
+    </div>
+</div>
+
+<!-- 定制流程页面 (page3) -->
+<div id="page-process" class="page">
+    <div class="process-box">
+        <div class="process-item">
+            <div class="num">1</div>
+            <div class="content">
+                <h3>免费咨询，沟通需求</h3>
+                <p>微信/电话告知设计类型、使用场景、风格偏好、文案信息，免费提供设计建议</p>
+            </div>
+        </div>
+        <div class="process-item">
+            <div class="num">2</div>
+            <div class="content">
+                <h3>确认需求，透明报价</h3>
+                <p>根据需求复杂度精准报价，校园/小微餐饮专享8折，无隐形消费，确认后开始设计</p>
+            </div>
+        </div>
+        <div class="process-item">
+            <div class="num">3</div>
+            <div class="content">
+                <h3>专业设计，快速交付</h3>
+                <p>5人设计团队专属对接，1-3天交付初稿，24小时响应需求修改</p>
+            </div>
+        </div>
+        <div class="process-item">
+            <div class="num">4</div>
+            <div class="content">
+                <h3>免费修改，定稿交付</h3>
+                <p>免费修改至满意，定稿后发送高清原图（PNG/JPG）+ 设计源文件（PSD）</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="safe-box">
+        <div class="safe-title">专属服务保障</div>
+        <div class="safe-list">
+            <div class="item"><i class="fas fa-ban"></i><p>无隐形消费</p></div>
+            <div class="item"><i class="fas fa-redo"></i><p>免费修改至满意</p></div>
+            <div class="item"><i class="fas fa-file-code"></i><p>赠送设计源文件</p></div>
+            <div class="item"><i class="fas fa-headset"></i><p>终身售后答疑</p></div>
+        </div>
+    </div>
+</div>
+
+<!-- 合作咨询页面 (page4) -->
+<div id="page-contact" class="page">
+    <div class="contact-box">
+        <div class="contact-card">
+            <div class="qrcode">
+                <img src="wechat.jpg" alt="微信咨询二维码">
+            </div>
+            <div class="info">
+                <p>微信咨询：<b>yexu_creative</b></p>
+                <p>电话咨询：<b>138xxxx1234</b></p>
+                <p>工作时间：9:00-22:00 全年无休</p>
+            </div>
+            <span class="tag">校园/小微餐饮 专享8折</span>
+        </div>
+    </div>
+
+    <div class="price-box">
+        <div class="price-title">美食设计专属报价表（基础版）</div>
+        <table class="price-table">
+            <thead>
+                <tr><th>设计类型</th><th>基础报价</th><th>交付周期</th><th>餐饮福利</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>美食活动海报</td><td>80-300元/件</td><td>1-2天</td><td class="discount">8折</td></tr>
+                <tr><td>餐饮菜单设计</td><td>150-500元/份</td><td>2-3天</td><td class="discount">含3次修改</td></tr>
+                <tr><td>外卖视觉物料</td><td>300-800元/套</td><td>3天</td><td class="discount">适配美团/饿了么</td></tr>
+                <tr><td>餐饮品牌LOGO</td><td>500-2000元/个</td><td>3-5天</td><td class="discount">免费品牌建议</td></tr>
+                <tr><td>月度代设计套餐</td><td>1000-3000元/月</td><td>按需交付</td><td class="discount">无限次修改</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- 悬浮咨询组件 -->
+<div class="float-btn" onclick="togglePop()">
+    <i class="fab fa-weixin"></i>
+</div>
+<div class="float-pop" id="floatPop">
+    <p>微信咨询：<b>yexu_creative</b></p>
+    <p>校园/小微餐饮<br>专享8折优惠</p>
+</div>
+
+<!-- 底部导航 -->
+<div class="footer-nav">
+    <a data-page="home" class="active"><i class="fas fa-home"></i>首页</a>
+    <a data-page="case"><i class="fas fa-images"></i>案例库</a>
+    <a data-page="process"><i class="fas fa-sitemap"></i>定制流程</a>
+    <a data-page="contact"><i class="fas fa-phone"></i>合作咨询</a>
+</div>
+
+<!-- 图片放大遮罩 -->
+<div class="mask" id="mask" onclick="closeMask()">
+    <span class="close">&times;</span>
+    <img src="" id="bigImg" alt="放大图">
+</div>
+
+<script>
+    // ---------- 案例库完整数据（保留原始图片路径）----------
+    const allCases = [
+        { src: "img1.png", alt: "火锅开业海报", cate: "poster" },
+        { src: "img2.png", alt: "奶茶菜单设计", cate: "menu" },
+        { src: "img3.png", alt: "餐饮外卖物料", cate: "delivery" },
+        { src: "img4.png", alt: "小吃品牌LOGO", cate: "logo" },
+        { src: "img5.png", alt: "烤肉店宣传海报", cate: "poster" },
+        { src: "img6.png", alt: "甜品店展架设计", cate: "material" },
+        { src: "img7.png", alt: "面馆价目表", cate: "menu" },
+        { src: "img8.png", alt: "烘焙店品牌视觉", cate: "logo" }
+    ];
+
+    // 渲染案例库
+    function renderCaseGallery(category = "all") {
+        const container = document.getElementById("caseGallery");
+        if (!container) return;
+        let filtered = allCases;
+        if (category !== "all") {
+            filtered = allCases.filter(item => item.cate === category);
+        }
+        let html = "";
+        filtered.forEach(item => {
+            html += `<img src="${item.src}" alt="${item.alt}" onclick="showImg('${item.src}')">`;
+        });
+        container.innerHTML = html;
+        // 确保网格样式
+        container.style.display = "grid";
+        container.style.gridTemplateColumns = "1fr 1fr";
+        container.style.gap = "8px";
+    }
+
+    // 页面切换逻辑（修复顶部栏显示）
+    function switchPage(pageId) {
+        // 隐藏所有页面
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active-page');
+        });
+        const activePage = document.getElementById(`page-${pageId}`);
+        if (activePage) activePage.classList.add('active-page');
+
+        // 更新底部导航激活样式
+        document.querySelectorAll('.footer-nav a').forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('data-page') === pageId) {
+                link.classList.add('active');
+            }
+        });
+
+        // 获取顶部栏元素
+        const header = document.getElementById('globalHeader');
+        const logoDiv = document.getElementById('headerLogo');
+        const telDiv = document.getElementById('headerTel');
+        
+        // 重置样式
+        header.classList.remove('header-center');
+        header.style.justifyContent = "space-between";
+        logoDiv.style.display = "block";
+        telDiv.style.display = "block";
+        logoDiv.className = "logo";
+        
+        // 根据页面设置不同内容
+        if (pageId === 'home') {
+            logoDiv.innerText = "野序创意传媒";
+            telDiv.innerText = "13877899084";
+            telDiv.style.display = "block";
+        } 
+        else if (pageId === 'case') {
+            header.classList.add('header-center');
+            logoDiv.innerText = "美食平面设计案例库";
+            telDiv.style.display = "none";
+            // 确保案例库分类高亮和渲染
+            setTimeout(() => {
+                const cateLinks = document.querySelectorAll('#caseCate a');
+                cateLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('data-cate') === 'all') link.classList.add('active');
+                });
+                renderCaseGallery('all');
+            }, 0);
+        }
+        else if (pageId === 'process') {
+            header.classList.add('header-center');
+            logoDiv.innerText = "美食设计定制流程";
+            telDiv.style.display = "none";
+        }
+        else if (pageId === 'contact') {
+            header.classList.add('header-center');
+            logoDiv.innerText = "合作咨询 · 免费报价";
+            telDiv.style.display = "none";
+        }
+    }
+
+    // 底部导航事件
+    document.querySelectorAll('.footer-nav a').forEach(link => {
+        link.addEventListener('click', (e) => {
+            const page = link.getAttribute('data-page');
+            if (page) switchPage(page);
+        });
+    });
+
+    // 案例库分类点击绑定（动态）
+    function bindCateEvents() {
+        const cateContainer = document.getElementById('caseCate');
+        if (!cateContainer) return;
+        const cateLinks = cateContainer.querySelectorAll('a');
+        cateLinks.forEach(link => {
+            // 移除旧监听避免重复
+            link.removeEventListener('click', cateClickHandler);
+            link.addEventListener('click', cateClickHandler);
+        });
+    }
+
+    function cateClickHandler(e) {
+        const target = e.currentTarget;
+        const cateVal = target.getAttribute('data-cate');
+        // 更新高亮
+        document.querySelectorAll('#caseCate a').forEach(link => {
+            link.classList.remove('active');
+        });
+        target.classList.add('active');
+        
+        if (cateVal === 'all') {
+            renderCaseGallery('all');
+        } else if (cateVal === 'poster') {
+            renderCaseGallery('poster');
+        } else if (cateVal === 'menu') {
+            renderCaseGallery('menu');
+        } else if (cateVal === 'delivery') {
+            renderCaseGallery('delivery');
+        } else if (cateVal === 'logo') {
+            renderCaseGallery('logo');
+        } else if (cateVal === 'material') {
+            renderCaseGallery('material');
+        } else {
+            renderCaseGallery('all');
+        }
+    }
+
+    // 悬浮弹窗逻辑
+    function togglePop() {
+        const pop = document.getElementById('floatPop');
+        if (pop.style.display === 'block') {
+            pop.style.display = 'none';
+        } else {
+            pop.style.display = 'block';
+        }
+    }
+
+    // 图片放大
+    function showImg(src) {
+        const mask = document.getElementById('mask');
+        const bigImg = document.getElementById('bigImg');
+        mask.style.display = 'flex';
+        bigImg.src = src;
+    }
+    
+    function closeMask() {
+        document.getElementById('mask').style.display = 'none';
+    }
+
+    // 点击空白关闭悬浮窗
+    document.addEventListener('click', (e) => {
+        const pop = document.getElementById('floatPop');
+        const btn = document.querySelector('.float-btn');
+        if (pop && btn && !pop.contains(e.target) && !btn.contains(e.target)) {
+            pop.style.display = 'none';
+        }
+    });
+
+    // 初始化
+    window.addEventListener('DOMContentLoaded', () => {
+        renderCaseGallery('all');
+        bindCateEvents();
+        switchPage('home');  // 默认显示首页，顶部栏正常
+    });
+</script>
+</body>
+</html>
